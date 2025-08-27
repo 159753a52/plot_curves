@@ -18,7 +18,8 @@ def dilated_conv_one_pixel(center: (int, int),
         r: 膨胀卷积的dilation rate
         v: 使用次数增量
     """
-    assert divmod(3, 2)[1] == 1
+    # kernel size must be odd so that the center pixel is well-defined
+    assert k % 2 == 1, "kernel size k must be odd"
 
     # left-top: (x, y)
     left_top = (center[0] - ((k - 1) // 2) * r, center[1] - ((k - 1) // 2) * r)
